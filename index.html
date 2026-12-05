@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Глоток правды — Нуарный детектив</title>
+  <link rel="stylesheet" href="presentation/styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <section id="screen-bar" class="screen active">
+      <div class="scene-container">
+        <div class="beer-indicator"></div>
+        <div class="book-button" title="Открыть улики"></div>
+        <div id="ui-guest-counter">Гость 1 из 6</div>
+      </div>
+
+      <div class="ui-panel">
+        <div class="dialogue-box">...</div>
+
+        <div class="question-area">
+          <div class="question-text">...</div>
+        </div>
+
+        <div class="options-grid"></div>
+
+        <div class="action-buttons">
+          <button class="btn-secondary">Подсказка</button>
+          <button class="btn-main">Раскрыть правду</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-reveal" class="screen">
+      <div class="reveal-card">
+        <h2 class="reveal-title">ТАЙНА РАСКРЫТА</h2>
+        <p class="truth-text">...</p>
+        <p class="farewell-text">...</p>
+        <button class="restart-btn" data-action="next">Перейти к следующему гостю →</button>
+      </div>
+    </section>
+
+    <section id="screen-drunk" class="screen">
+      <div class="drunk-card">
+        <h2 class="drunk-title">В ДРОВА</h2>
+        <div class="drunk-subtitle">Бармен пьян...</div>
+        <div class="guest-reaction-card">
+          <div class="guest-reaction-label">Реакция гостя</div>
+          <div class="guest-reaction-name" id="drunk-guest-name">—</div>
+          <div class="guest-reaction-text" id="drunk-guest-reaction">—</div>
+        </div>
+        <div class="story-card">
+          <div class="story-num" id="story-num"></div>
+          <p class="story-text" id="story-text"></p>
+        </div>
+        <button class="restart-btn" data-action="restart">Протрезветь и начать заново</button>
+      </div>
+    </section>
+
+    <section id="screen-final" class="screen">
+      <div class="final-card">
+        <h2 class="reveal-title">СМЕНА ЗАКРЫТА</h2>
+        <p class="truth-text final-text">...</p>
+        <button class="restart-btn" data-action="restart">Начать заново</button>
+      </div>
+    </section>
+
+    <div class="modal-overlay">
+      <div class="book-modal">
+        <div class="book-header">
+          <div class="book-tabs">
+            <button class="tab-btn active">Улики</button>
+          </div>
+          <button class="close-modal">×</button>
+        </div>
+        <div class="book-content">
+          <div id="clues-list-modal"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="core/data.js"></script>
+  <script src="core/model.js"></script>
+  <script src="core/index.js"></script>
+  <script src="presentation/assets-map.js"></script>
+  <script src="presentation/renderer.js"></script>
+</body>
+</html>
